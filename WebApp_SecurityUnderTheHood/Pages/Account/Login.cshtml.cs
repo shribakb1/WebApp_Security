@@ -29,14 +29,19 @@ namespace WebApp_SecurityUnderTheHood.Pages.Account
                     new("Department", "HR"),
                     new("Admin", "true"),
                     new("Manager", "true"),
-                    new("EmploymentDate", "2025-09-01")
+                    new("EmploymentDate", "2025-01-01")
                 };
 
                 var identity = new ClaimsIdentity(claims, "MyCookieAuth");
                 ClaimsPrincipal claimsPrincipal = new ClaimsPrincipal(identity); 
 
+                var authProperties = new AuthenticationProperties
+                {
+                    IsPersistent = Creadential.RememberMe
+                };
+
                 // serialize, encrypt and save this as a cookie in httpcontext
-                await HttpContext.SignInAsync("MyCookieAuth", claimsPrincipal);
+                await HttpContext.SignInAsync("MyCookieAuth", claimsPrincipal, authProperties);
 
                 return RedirectToPage("/Index");
             }
@@ -54,5 +59,9 @@ namespace WebApp_SecurityUnderTheHood.Pages.Account
         [Required]
         [DataType(DataType.Password)]
         public string? Password { get; set; } = string.Empty;
+
+        [Required]
+        [Display(Name = "Remember Me")]
+        public bool RememberMe { get; set; }
     }
 }
