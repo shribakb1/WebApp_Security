@@ -3,13 +3,14 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
+using WebApp_SecurityUnderTheHood.Authorization;
 
 namespace WebApp_SecurityUnderTheHood.Pages.Account
 {
     public class LoginModel : PageModel
     {
         [BindProperty]
-        public Creadential Creadential { get; set; } = new Creadential();
+        public Credential Credential { get; set; } = new Credential();
         public void OnGet()
         {
         }
@@ -18,7 +19,7 @@ namespace WebApp_SecurityUnderTheHood.Pages.Account
         {
             if (!ModelState.IsValid) return Page();
 
-            if (Creadential.UserName == "admin" && Creadential.Password == "password")
+            if (Credential.UserName == "admin" && Credential.Password == "password")
             {
                 //Creating Security Context
 
@@ -37,7 +38,7 @@ namespace WebApp_SecurityUnderTheHood.Pages.Account
 
                 var authProperties = new AuthenticationProperties
                 {
-                    IsPersistent = Creadential.RememberMe
+                    IsPersistent = Credential.RememberMe
                 };
 
                 // serialize, encrypt and save this as a cookie in httpcontext
@@ -48,20 +49,5 @@ namespace WebApp_SecurityUnderTheHood.Pages.Account
 
             return Page();
         }
-    }
-
-    public class Creadential
-    {
-        [Required]
-        [Display(Name = "User Name")]
-        public string? UserName { get; set; } = string.Empty;
-
-        [Required]
-        [DataType(DataType.Password)]
-        public string? Password { get; set; } = string.Empty;
-
-        [Required]
-        [Display(Name = "Remember Me")]
-        public bool RememberMe { get; set; }
     }
 }
